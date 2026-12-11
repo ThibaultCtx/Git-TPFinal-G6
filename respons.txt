@@ -1,0 +1,5 @@
+1/ Alors avec le make run on constate une génération différente à chaque fois que l'on appuie sur 1, puis avec le make test on obtient les règles que génération.
+
+2/ On constate que le test ne passe pas car le code n'est pas complet.
+
+
