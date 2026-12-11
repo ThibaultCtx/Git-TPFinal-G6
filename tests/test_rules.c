@@ -68,11 +68,54 @@ static void testBlinker(void)
     freeGrid(grid);
 }
 
+static void testCountAliveCells(void)
+{
+    printf("countAliveCells\n");
+    Cell **empty = createEmptyGrid();
+    CHECK(countAliveCells(empty) == 0, "une grille vide contient 0 cellule vivante");
+
+    Cell **blinker = createBlinker();
+    CHECK(countAliveCells(blinker) == 3, "le clignotant contient 3 cellules vivantes");
+
+    empty[0][0].status = ALIVE;
+    empty[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+    CHECK(countAliveCells(empty) == 2, "deux cellules aux coins donnent 2 cellules vivantes");
+
+    CHECK(countAliveCells(NULL) == 0, "une grille NULL retourne 0");
+
+    freeGrid(empty);
+    freeGrid(blinker);
+}
+
+static void testGridsAreEqual(void)
+{
+    printf("gridsAreEqual\n");
+    Cell **a = createEmptyGrid();
+    Cell **b = createEmptyGrid();
+    CHECK(gridsAreEqual(a, b) == 1, "deux grilles vides sont identiques");
+
+    Cell **blinker = createBlinker();
+    Cell **copy = copyGrid(blinker);
+    CHECK(gridsAreEqual(blinker, copy) == 1, "une grille et sa copie sont identiques");
+    CHECK(gridsAreEqual(a, blinker) == 0, "une grille vide et un clignotant sont différentes");
+
+    copy[0][0].status = ALIVE;
+    CHECK(gridsAreEqual(blinker, copy) == 0, "une cellule différente rend les grilles différentes");
+    CHECK(gridsAreEqual(blinker, NULL) == 0, "une grille comparée à NULL retourne 0");
+
+    freeGrid(a);
+    freeGrid(b);
+    freeGrid(blinker);
+    freeGrid(copy);
+}
+
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testCountAliveCells();
+    testGridsAreEqual();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
